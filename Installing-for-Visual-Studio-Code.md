@@ -8,7 +8,7 @@ To use Zig in Visual Studio Code, we will need to have `zls` and the client exte
 
 First, download `zls` from [the Releases page](https://github.com/zigtools/zls/releases) and put its folder somewhere on your computer. Since the folder may be called `x86_64-windows`, for example, you may safely rename it as `zls` instead.
 
-*For detailed instructions describing how to download or clone ZLS and where to put its files, see the page about [Downloading ZLS](/zigtools/zls/wiki/Downloading-ZLS).*
+*For detailed instructions describing how to download or clone ZLS and where to put its files, see the page about [Downloading ZLS](/zigtools/zls/wiki/Downloading-and-Building-ZLS).*
 
 After downloading `zls`, we will install the [ZLS for VSCode](https://marketplace.visualstudio.com/items?itemName=AugusteRame.zls-vscode) extension from the extensions tab in Visual Studio Code:
 
