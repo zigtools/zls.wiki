@@ -1,3 +1,6 @@
+![Kakoune](https://raw.githubusercontent.com/mawww/kakoune/master/doc/kakoune_logo.svg)
+![Zig Language Server](https://raw.githubusercontent.com/zigtools/zls/master/.assets/zls.svg)
+
 # Introduction
 
 [Kakoune](https://kakoune.org/) is a multiple-selection, UNIX-flavored modal editor.
@@ -81,3 +84,5 @@ filetypes = ["zig"]
 roots = ["build.zig"]
 command = "zls"
 ```
+
+You can see what this configuration looks like in action [here](https://imgur.com/a/L73dPzb).
