@@ -4,9 +4,9 @@
 # Introduction
 
 [Kakoune](https://kakoune.org/) is a multiple-selection, UNIX-flavored modal editor.
-You can learn more about this editor on their GitHub and about its philosophy [here](https://kakoune.org/why-kakoune/why-kakoune.html).
+You can learn more about this editor on their [GitHub](https://github.com/mawww/kakoune) and about its philosophy [here](https://kakoune.org/why-kakoune/why-kakoune.html).
 
-Kakoune supports language protocol clients via a plugin called [kak-lsp](https://github.com/kak-lsp/kak-lsp).
+Kakoune supports language protocol servers via a plugin called [kak-lsp](https://github.com/kak-lsp/kak-lsp).
 
 # Installation
 
@@ -14,7 +14,7 @@ Since Kakoune is a Unix editor, the following instructions don't apply to Window
 
 ## Kakoune
 
-Kakoune its available in several distros, such as Arch Linux and Ubuntu. You can install it manually:
+Kakoune is available in several distros, such as Arch Linux, Fedora and Ubuntu. You can install it manually:
 
 ``` bash
 git clone https://github.com/mawww/kakoune
@@ -25,7 +25,7 @@ sudo make install
 
 ## kak-lsp
 
-kak-lsp is also available in Arch Linux, but you can install it manually:
+kak-lsp is also available in Arch Linux and Fedora, but you can install it manually:
 
 ``` bash
 git clone https://github.com/kak-lsp/kak-lsp
