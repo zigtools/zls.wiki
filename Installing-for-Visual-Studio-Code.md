@@ -1,4 +1,4 @@
-![Zig Language Server](https://raw.githubusercontent.com/zigtools/zls/master/.assets/zls.svg) (for VS Code)
+![Zig Language Server](https://raw.githubusercontent.com/zigtools/zls/master/.github/assets/zls.svg) (for VS Code)
 
 #### What is ZLS?
 `zls` is a language server for Zig, which means that it understands Zig code and provides autocomplete features, snippets, error messages, and more, all within your preferred code editor. `zls` acts as the "server", reading Zig code and providing autocompletion and other messages, as requested by a "client". Clients are the plugins you install in Visual Studio Code, Vim, or other editors to use Zig. This process the client and server communicate is known as the [Language Server Protocol](https://microsoft.github.io/language-server-protocol).
@@ -12,7 +12,7 @@ First, download `zls` from [the Releases page](https://github.com/zigtools/zls/r
 
 After downloading `zls`, we will install the [ZLS for VSCode](https://marketplace.visualstudio.com/items?itemName=AugusteRame.zls-vscode) extension from the extensions tab in Visual Studio Code:
 
-![The ZLS for VSCode Extension](https://raw.githubusercontent.com/zigtools/zls/master/.assets/wiki/extension-in-vscode.png)
+![The ZLS for VSCode Extension](https://raw.githubusercontent.com/zigtools/zls/master/.github/assets/wiki/extension-in-vscode.png)
 
 #### Configuring the Extension
 
@@ -22,4 +22,4 @@ To edit the extension, open Settings (`Ctrl + ,`), expand the Extensions section
 
 But that's only the path to the parent folder, so we will add `\zls.exe` for Windows or `/zls` otherwise. Your final settings should look like this:
 
-![Configuring the Extension](https://raw.githubusercontent.com/zigtools/zls/master/.assets/wiki/path-setting-in-vscode-extension.png)
+![Configuring the Extension](https://raw.githubusercontent.com/zigtools/zls/master/.github/assets/wiki/path-setting-in-vscode-extension.png)
