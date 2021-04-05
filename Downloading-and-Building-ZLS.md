@@ -34,15 +34,14 @@ git clone --recurse-submodules https://github.com/zigtools/zls.git
 
 A directory named `zls` will be made.
 
-Official releases come preconfigured, but since you are cloning `zls` from source, you will need to be able to compile and configure it using Zig. Make sure you have Zig installed, and follow these instructions from the terminal:
+Official releases come preconfigured, but since you are cloning `zls` from source, you will need to be able to compile and configure it using Zig. Make sure you have [a build of Zig master](https://ziglang.org/download/) installed, and follow these instructions from the terminal:
 
 ```bash
 cd zls # Navigate to the cloned directory
 zig build -Drelease-safe # Compile ZLS
-zig build config # Configure it
 ```
 
-The `zls` executable and configuration will be saved to `zls\zig-cache\bin`.
+The `zls` executable will be saved to `zls/zig-cache/bin`.
 
 *For more information about configuring `zls`, please see [the section on the readme page](https://github.com/zigtools/zls/blob/master/README.md#configuration-options).*
 
