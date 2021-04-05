@@ -1,4 +1,4 @@
-This page describes how to download or clone `zls` and where it should be within your computer. In order to use it, you will need a client plugin for your text editor or IDE. To install `zls` for your editor, select the appropriate page from the right side of the wiki.
+This page describes how to download or clone zls and where it should be within your computer. In order to use it, you will need a client plugin for your text editor or IDE. To install zls for your editor, select the appropriate page from the right side of the wiki.
 
 
 ***
@@ -24,28 +24,25 @@ Now copy all of the files from the archive into that folder you made.
 
 ### Cloning With Git
 
-If you need the latest version of `zls` then you will need to have `git` installed to clone from source.
+If you want to use latest version of zls then you will need to have Git installed to clone from source.
 
-Open a terminal (Command Prompt on Windows) and navigate to your projects directory or somewhere you don't mind `zls` being for a long while. Then, to download `zls` with Git:
+Open a terminal (Command Prompt on Windows) and navigate to your projects directory or somewhere you don't mind zls being for a long while. Then, to download zls with Git:
 
 ```
 git clone --recurse-submodules https://github.com/zigtools/zls.git
 ```
 
-A directory named `zls` will be made.
-
-Official releases come preconfigured, but since you are cloning `zls` from source, you will need to be able to compile and configure it using Zig. Make sure you have [a build of Zig master](https://ziglang.org/download/) installed, and follow these instructions from the terminal:
+A directory named `zls` will be made. Change into it (`cd zls`) and build it using [Zig master](https://ziglang.org/download/):
 
 ```bash
-cd zls # Navigate to the cloned directory
-zig build -Drelease-safe # Compile ZLS
+zig build -Drelease-safe
 ```
 
-The `zls` executable will be saved to `zls/zig-cache/bin`.
+The executable will be saved to `zig-cache/bin/zls`.
 
-*For more information about configuring `zls`, please see [the section on the readme page](https://github.com/zigtools/zls/blob/master/README.md#configuration-options).*
+*For more information about configuring zls, please see [the section on the readme page](https://github.com/zigtools/zls/blob/master/README.md#configuration-options).*
 
 #### Build Options
 | Option | Type | Default Value | What it Does |
 | --- | --- | --- | --- |
-| `-Ddata_version` | `string` (master or 0.7.0) | master | The data file version. This selects the files in the `src/data` folder that correspond to the Zig version being served.|
+| `-Ddata_version` | string (`master`, `0.7.0` or `0.7.1`) | master | The verison of the Zig code that you want to use zls on. Selects the used definition file from the `src/data` folder.|
