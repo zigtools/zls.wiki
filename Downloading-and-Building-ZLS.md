@@ -38,7 +38,7 @@ A directory named `zls` will be made. Change into it (`cd zls`) and build it usi
 zig build -Drelease-safe
 ```
 
-The executable will be saved to `zig-cache/bin/zls`.
+The executable will be saved to `zig-out/bin/zls`.
 
 *For more information about configuring zls, please see [the section on the readme page](https://github.com/zigtools/zls/blob/master/README.md#configuration-options).*
 
