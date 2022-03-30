@@ -40,6 +40,13 @@ zig build -Drelease-safe
 
 The executable will be saved to `zig-out/bin/zls`.
 
+In the future you can update zls source by running this in your `zls` directory:
+
+```bash
+git pull
+git submodule update --init --recursive
+```
+
 *For more information about configuring zls, please see [the section on the readme page](https://github.com/zigtools/zls/blob/master/README.md#configuration-options).*
 
 #### Build Options
