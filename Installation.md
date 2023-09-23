@@ -172,7 +172,7 @@ let g:LanguageClient_serverCommands = {
 
 ## Doom Emacs
 
-- Enable `:tool lsp` module.
+- Enable `:tools lsp` module.
 - Enable `:lang (zig +lsp)` module.
 - Run `doom sync` in a terminal.
 
