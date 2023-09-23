@@ -1,55 +1,123 @@
-- [Visual Studio Code](#visual-studio-code)
-- [Sublime Text](#sublime-text)
-  - [Sublime Text 3](#sublime-text-3)
-  - [Sublime Text 4](#sublime-text-4)
-- [Neovim / Vim8](#neovim--vim8)
-  - [CoC](#coc)
-    - [With Extension](#with-extension)
-    - [Manually](#manually)
-  - [YouCompleteMe](#youcompleteme)
-  - [nvim-lspconfig](#nvim-lspconfig)
-  - [LanguageClient-neovim](#languageclient-neovim)
-- [Kate](#kate)
-- [Emacs](#emacs)
-- [Doom Emacs](#doom-emacs)
-- [Spacemacs](#spacemacs)
-- [Helix](#helix)
-- [Prebuilt Binaries](#prebuilt-binaries)
-  - [Latest](#latest)
-  - [Release](#release)
-- [From Source](#from-source)
+- [Install ZLS](#install-zls)
+  - [Prebuilt Binaries](#prebuilt-binaries)
+    - [Latest](#latest)
+    - [Release](#release)
+  - [From Source](#from-source)
+- [Install Editor Extension](#install-editor-extension)
+  - [Visual Studio Code](#visual-studio-code)
+  - [Sublime Text](#sublime-text)
+    - [Sublime Text 4](#sublime-text-4)
+    - [Sublime Text 3](#sublime-text-3)
+  - [Neovim / Vim8](#neovim--vim8)
+    - [CoC](#coc)
+      - [With Extension](#with-extension)
+      - [Manually](#manually)
+    - [YouCompleteMe](#youcompleteme)
+    - [nvim-lspconfig](#nvim-lspconfig)
+    - [LanguageClient-neovim](#languageclient-neovim)
+  - [Kate](#kate)
+  - [Emacs](#emacs)
+  - [Doom Emacs](#doom-emacs)
+  - [Spacemacs](#spacemacs)
+  - [Helix](#helix)
+
+# Install ZLS
+
+> **Note**
+> If you only intend to use Visual Studio Code, you don't need to install ZLS or Zig manually
+
+## Prebuilt Binaries
+
+### Latest
+
+> **Note**
+> We currently recommend using the latest binaries as Zig and ZLS are fast-evolving.
+
+|         | x86-64                                                                    | AArch64                                                             | x86                                                                 |
+| ------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Linux   | [x86-64 Linux](https://zig.pm/zls/downloads/x86_64-linux/bin/zls)         | [AArch64 Linux](https://zig.pm/zls/downloads/aarch64-linux/bin/zls) | [x86 Linux](https://zig.pm/zls/downloads/x86-linux/bin/zls)         |
+| Windows | [x86-64 Windows](https://zig.pm/zls/downloads/x86_64-windows/bin/zls.exe) | -                                                                   | [x86 Windows](https://zig.pm/zls/downloads/x86-windows/bin/zls.exe) |
+| MacOS   | [x86-64 Macos](https://zig.pm/zls/downloads/x86_64-macos/bin/zls)         | [AArch64 MacOS](https://zig.pm/zls/downloads/aarch64-macos/bin/zls) | -                                                                   |
+
+### Release
+
+Head to the [`Releases`](https://github.com/zigtools/zls/releases) tab and select the right executable in the `Assets` section at the bottom of the latest release.
+
+```bash
+tar  -x --strip-components=1 -f [archive] [output_path]
+```
+
+## From Source
+
+See [this section](https://github.com/zigtools/zls#from-source) in the README.
+
+
+# Install Editor Extension
+
+Most extensions expect you to either manually specify the path to ZLS or add ZLS to your `PATH`
 
 ## Visual Studio Code
+
+> **Note**
+> You don't need to install ZLS or Zig manually
 
 Using ZLS in Visual Studio Code is as simple as installing the [official Zig Language extension](https://marketplace.visualstudio.com/items?itemName=ziglang.vscode-zig) ([open in VSCode](vscode:extension/ziglang.vscode-zig)).
 
 ## Sublime Text
 
-### Sublime Text 3
+1. install the [LSP](https://github.com/sublimelsp/LSP) and [sublime-zig-language](https://github.com/ziglang/sublime-zig-language) package ([Package Control Usage](https://packagecontrol.io/docs/usage))
+2. place the following snippet in the `LSP.sublime-settings` (Preferences -> Package Settings -> LSP -> Settings)
+3. place the following snippet in the `Zig.sublime-settings` (Preferences -> Package Settings -> Zig -> Settings)
 
-```json
+```json5
+// Zig.sublime-settings
 {
-    "clients": {
-        "zig": {
-            "command": ["zls"],
-            "enabled": true,
-            "languageId": "zig",
-            "scopes": ["source.zig"],
-            "syntaxes": ["Packages/Zig Language/Syntaxes/Zig.tmLanguage"]
-        }
-    }
+	// ZLS will run format on save
+	"zig.fmt.on_save": false,
+        // automatically hide the build/fmt output panel 
+	"zig.quiet": true,
 }
 ```
 
 ### Sublime Text 4
 
-```json
+```json5
+// LSP.sublime-settings
+{
+    // General settings
+    "lsp_format_on_save": true,
+    "lsp_code_actions_on_save": {
+      "source.fixAll": true,
+    },
+    "show_inlay_hints": true,
+    "semantic_highlighting": true,
+
+    // Language server configurations
+    "clients": {
+        "zig": {
+            // the startup command -- what you would type in a terminal
+            "command": ["/path/to/zls_executable", "zls"],
+            // enable this configuration
+            "enabled": true,
+            // the selector that selects which type of buffers this language server attaches to
+            "selector": "source.zig"
+        }
+    }
+}
+```
+
+### Sublime Text 3
+
+```json5
+// LSP.sublime-settings
 {
     "clients": {
         "zig": {
-            "command": ["zls"],
+            "command": ["/path/to/zls_executable", "zls"],
             "enabled": true,
-            "selector": "source.zig"
+            "languageId": "zig",
+            "scopes": ["source.zig"],
+            "syntaxes": ["Packages/Zig Language/Syntaxes/Zig.tmLanguage"]
         }
     }
 }
@@ -69,7 +137,7 @@ Run `:CocInstall coc-zls` to install [coc-zls](https://github.com/xiyaowong/coc-
 {
     "languageserver": {
         "zls" : {
-            "command": "command_or_path_to_zls",
+            "command": "/path/to/zls_executable",
             "filetypes": ["zig"]
         }
     }
@@ -134,7 +202,7 @@ let g:completion_enable_auto_popup = 1
 
 ```vim
 let g:LanguageClient_serverCommands = {
-        \\ 'zig': ['~/code/zls/zig-out/bin/zls'],
+        \\ 'zig': ['/path/to/zls_executable'],
         \\ }
 ```
 
@@ -149,7 +217,7 @@ let g:LanguageClient_serverCommands = {
 {
     "servers": {
         "zig": {
-            "command": ["zls"],
+            "command": ["/path/to/zls_executable"],
             "url": "https://github.com/zigtools/zls",
             "highlightingModeRegex": "^Zig$"
         }
@@ -167,7 +235,7 @@ let g:LanguageClient_serverCommands = {
 ;; See https://emacs-lsp.github.io/lsp-mode/page/installation/ for more information.
 (require 'lsp-mode)
 ;; Either place zls in your PATH or add the following:
-(setq lsp-zig-zls-executable "<path to zls>")
+(setq lsp-zig-zls-executable "/path/to/zls_executable")
 ```
 
 ## Doom Emacs
@@ -182,37 +250,10 @@ let g:LanguageClient_serverCommands = {
 - If you don't have `zls` in your `PATH`, add the following to `dotspacemacs/user-config` in your `.spacemacs` file:
 
 ```elisp
-(setq lsp-zig-zls-executable "<path to zls>")
+(setq lsp-zig-zls-executable "/path/to/zls_executable")
 ```
 
 ## Helix
 
-- Just add `zls` to your `PATH`.
+- add `zls` to your `PATH`.
 - run `hx --health` to check if helix found `zls`.
-
-## Prebuilt Binaries
-
-### Latest
-
-> **Note**
-> We currently recommend using the latest binaries as Zig and ZLS are fast-evolving.
-
-|          | x86-64 | AArch64 | x86 |
-| -------- | ------ | ------- | ---- |
-| Linux    | [x86-64 Linux](https://zig.pm/zls/downloads/x86_64-linux/bin/zls) | [AArch64 Linux](https://zig.pm/zls/downloads/aarch64-linux/bin/zls) | [x86 Linux](https://zig.pm/zls/downloads/x86-linux/bin/zls) | 
-| Windows  | [x86-64 Windows](https://zig.pm/zls/downloads/x86_64-windows/bin/zls.exe) | - | [x86 Windows](https://zig.pm/zls/downloads/x86-windows/bin/zls.exe) |
-| MacOS    | [x86-64 Macos](https://zig.pm/zls/downloads/x86_64-macos/bin/zls) | [AArch64 MacOS](https://zig.pm/zls/downloads/aarch64-macos/bin/zls) | - |
-
-### Release
-
-Head to the [`Releases`](https://github.com/zigtools/zls/releases) tab and select the right executable in the `Assets` section at the bottom of the latest release.
-
-To `untar` the release artifact, simply install `zstd` with your package manager of choice or other means, and then:
-
-```bash
-tar --use-compress-program unzstd -x --strip-components=1 -f [archive] [output_path]
-```
-
-## From Source
-
-See [this section](https://github.com/zigtools/zls#from-source) in the README.
