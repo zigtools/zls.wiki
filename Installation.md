@@ -96,7 +96,7 @@ Using ZLS in Visual Studio Code is as simple as installing the [official Zig Lan
     "clients": {
         "zig": {
             // the startup command -- what you would type in a terminal
-            "command": ["/path/to/zls_executable", "zls"],
+            "command": ["/path/to/zls_executable"],
             // enable this configuration
             "enabled": true,
             // the selector that selects which type of buffers this language server attaches to
@@ -113,7 +113,7 @@ Using ZLS in Visual Studio Code is as simple as installing the [official Zig Lan
 {
     "clients": {
         "zig": {
-            "command": ["/path/to/zls_executable", "zls"],
+            "command": ["/path/to/zls_executable"],
             "enabled": true,
             "languageId": "zig",
             "scopes": ["source.zig"],
