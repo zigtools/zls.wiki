@@ -255,5 +255,12 @@ let g:LanguageClient_serverCommands = {
 
 ## Helix
 
-- add `zls` to your `PATH`.
-- run `hx --health` to check if helix found `zls`.
+Add `zls` to your `PATH` or manually specify the path in `<config_dir>/helix/languages.toml` with the following:
+```toml
+[language-server.zls]
+command = "/path/to/zls_executable"
+```
+
+Further information on [languages.toml files](https://docs.helix-editor.com/languages.html#languagestoml-files)
+
+Then run `hx --health` to check if helix found `zls`.
