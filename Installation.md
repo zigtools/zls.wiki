@@ -85,22 +85,43 @@ Using ZLS in Visual Studio Code is as simple as installing the [official Zig Lan
 // LSP.sublime-settings
 {
     // General settings
+    // Keep in mind that these settings apply to any language and not just Zig.
+
+    // ZLS uses `zig fmt` as the formatter.
+    // The Zig FAQ answers some questions about `zig fmt`:
+    // https://github.com/ziglang/zig/wiki/FAQ
     "lsp_format_on_save": true,
     "lsp_code_actions_on_save": {
+      // Enable code actions that currently supports adding and removing discards.
       "source.fixAll": true,
     },
+    // Show inlay hints in the editor. Inlay hints are short annotations within the code,
+    // which show variable types or parameter names.
+    //
+    // ZLS provides settings to customize inlay hints:
+    // https://github.com/zigtools/zls#configuration-options
     "show_inlay_hints": true,
     "semantic_highlighting": true,
 
-    // Language server configurations
     "clients": {
         "zig": {
-            // the startup command -- what you would type in a terminal
-            "command": ["/path/to/zls_executable"],
-            // enable this configuration
+            // Enable or disable this client configuration.
             "enabled": true,
-            // the selector that selects which type of buffers this language server attaches to
-            "selector": "source.zig"
+            // The command line required to run the server.
+            "command": ["/path/to/zls_executable"],
+            "selector": "source.zig",
+            // There are two ways to set config options:
+            //   - edit your `zls.json` that applies to any editor that uses ZLS
+            //   - set in-editor config options with the `settings` field below.
+            //
+            // Further information on ZLS config options:
+            // https://github.com/zigtools/zls#configuration-options
+            "settings": {
+                // // Whether to enable build-on-save diagnostics
+                // "enable_build_on_save": true,
+                // // Manually specify the Zig executable path if it isn't already in your `PATH`
+                // "zig_exe_path": "/path/to/zig_executable"
+            }
         }
     }
 }
