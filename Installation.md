@@ -33,11 +33,7 @@
 > **Note**
 > We currently recommend using the latest binaries as Zig and ZLS are fast-evolving.
 
-|         | x86-64                                                                    | AArch64                                                             | x86                                                                 |
-| ------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Linux   | [x86-64 Linux](https://zig.pm/zls/downloads/x86_64-linux/bin/zls)         | [AArch64 Linux](https://zig.pm/zls/downloads/aarch64-linux/bin/zls) | [x86 Linux](https://zig.pm/zls/downloads/x86-linux/bin/zls)         |
-| Windows | [x86-64 Windows](https://zig.pm/zls/downloads/x86_64-windows/bin/zls.exe) | -                                                                   | [x86 Windows](https://zig.pm/zls/downloads/x86-windows/bin/zls.exe) |
-| MacOS   | [x86-64 Macos](https://zig.pm/zls/downloads/x86_64-macos/bin/zls)         | [AArch64 MacOS](https://zig.pm/zls/downloads/aarch64-macos/bin/zls) | -                                                                   |
+You can find an index of all recent ZLS versions at https://zigtools-releases.nyc3.digitaloceanspaces.com/zls/index.json. Note that at this time, there is no direct link for getting the latest ZLS executable for a specific system and you'll just have to read through the index.
 
 ### Release
 
