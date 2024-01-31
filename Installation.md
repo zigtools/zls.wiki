@@ -33,7 +33,8 @@
 > **Note**
 > We currently recommend using the latest binaries as Zig and ZLS are fast-evolving.
 
-You can find an index of all recent ZLS versions at https://zigtools-releases.nyc3.digitaloceanspaces.com/zls/index.json. Note that at this time, there is no direct link for getting the latest ZLS executable for a specific system and you'll just have to read through the index.
+You can find an index of all recent ZLS versions at https://zigtools-releases.nyc3.digitaloceanspaces.com/zls/index.json. Note that at this time, there is no direct link for getting the latest ZLS executable for a specific system and you'll just have to read through the index. The link to a given release has the form:
+`https://zigtools-releases.nyc3.digitaloceanspaces.com/zls/<version>/<target>/zls[.exe]`
 
 ### Release
 
