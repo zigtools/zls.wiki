@@ -33,8 +33,13 @@
 > **Note**
 > We currently recommend using the latest binaries as Zig and ZLS are fast-evolving.
 
-You can find an index of all recent ZLS versions at https://zigtools-releases.nyc3.digitaloceanspaces.com/zls/index.json. Note that at this time, there is no direct link for getting the latest ZLS executable for a specific system and you'll just have to read through the index. The link to a given release has the form:
-`https://zigtools-releases.nyc3.digitaloceanspaces.com/zls/<version>/<target>/zls[.exe]`
+|         | x86-64                                                                                                    | x86                                                                                                 | AArch64                                                                                             |
+| ------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Linux   | [x86-64 Linux](https://zigtools-releases.nyc3.digitaloceanspaces.com/zls/master/x86_64-linux/zls)         | [x86 Linux](https://zigtools-releases.nyc3.digitaloceanspaces.com/zls/master/x86-linux/zls)         | [AArch64 Linux](https://zigtools-releases.nyc3.digitaloceanspaces.com/zls/master/aarch64-linux/zls) |
+| Windows | [x86-64 Windows](https://zigtools-releases.nyc3.digitaloceanspaces.com/zls/master/x86_64-windows/zls.exe) | [x86 Windows](https://zigtools-releases.nyc3.digitaloceanspaces.com/zls/master/x86-windows/zls.exe) | -                                                                                                   |
+| MacOS   | [x86 MacOS](https://zigtools-releases.nyc3.digitaloceanspaces.com/zls/master/x86_64-macos/zls)            | -                                                                                                   | [AArch64 Macos](https://zigtools-releases.nyc3.digitaloceanspaces.com/zls/master/aarch64-macos/zls) |
+
+A [JSON Index](https://zigtools-releases.nyc3.digitaloceanspaces.com/zls/index.json) of all recent ZLS versions is also available.
 
 ### Release
 
