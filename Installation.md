@@ -1,26 +1,3 @@
-- [Install ZLS](#install-zls)
-  - [Prebuilt Binaries](#prebuilt-binaries)
-    - [Latest](#latest)
-    - [Release](#release)
-  - [From Source](#from-source)
-- [Install Editor Extension](#install-editor-extension)
-  - [Visual Studio Code](#visual-studio-code)
-  - [Sublime Text](#sublime-text)
-    - [Sublime Text 4](#sublime-text-4)
-    - [Sublime Text 3](#sublime-text-3)
-  - [Neovim / Vim8](#neovim--vim8)
-    - [CoC](#coc)
-      - [With Extension](#with-extension)
-      - [Manually](#manually)
-    - [YouCompleteMe](#youcompleteme)
-    - [nvim-lspconfig](#nvim-lspconfig)
-    - [LanguageClient-neovim](#languageclient-neovim)
-  - [Kate](#kate)
-  - [Emacs](#emacs)
-  - [Doom Emacs](#doom-emacs)
-  - [Spacemacs](#spacemacs)
-  - [Helix](#helix)
-
 # Install ZLS
 
 > **Note**
