@@ -208,10 +208,11 @@ let g:LanguageClient_serverCommands = {
 
 ## Kate
 
-- Install language support for Zig from [here](https://github.com/ziglang/kde-syntax-highlighting).
-- Enable `LSP client` plugin in Kate settings.
-- Add this snippet to `LSP client's` user settings (e.g. `/$HOME/.config/kate/lspclient`)
-    (or paste it in `LSP client's` GUI settings)
+Kate has builtin support for Zig and automatically asks you to enable ZLS if if is found in your `$PATH`.
+
+You can enable some LSP related settings like "Inlay Hints" or "Format on Save" under `Settings -> LSP Client -> Client Settings`
+
+If you wish to manually specify the path to the ZLS executable, open `Settings -> LSP Client -> User Server Settings` and add the following snippet:
 
 ```json
 {
