@@ -5,10 +5,9 @@
 
 ## Prebuilt Binaries
 
-### Latest
+### Latest nightly
 
-> **Note**
-> We currently recommend using the latest binaries as Zig and ZLS are fast-evolving.
+**NOTE**: The zls master is **only** compatible with the Zig master. Do not use it with tagged release of Zig and always update Zig and ZLS together.
 
 |         | x86-64                                                                                                    | x86                                                                                                 | AArch64                                                                                             |
 | ------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
@@ -20,6 +19,8 @@ A [JSON Index](https://zigtools-releases.nyc3.digitaloceanspaces.com/zls/index.j
 
 ### Release
 
+**NOTE**: A tagged release of zls is **only** compatible with the same release of Zig.
+
 Head to the [`Releases`](https://github.com/zigtools/zls/releases) tab and select the right executable in the `Assets` section at the bottom of the latest release.
 
 ```bash
@@ -28,8 +29,13 @@ tar  -x --strip-components=1 -f [archive] [output_path]
 
 ## From Source
 
-See [this section](https://github.com/zigtools/zls#from-source) in the README.
+Building zls requires [a build of Zig master](https://ziglang.org/download/). The master branch **cannot** be build with a tagged release of Zig.
 
+```bash
+git clone https://github.com/zigtools/zls
+cd zls
+zig build -Doptimize=ReleaseSafe
+```
 
 # Install Editor Extension
 
@@ -51,10 +57,10 @@ Using ZLS in Visual Studio Code is as simple as installing the [official Zig Lan
 ```json5
 // Zig.sublime-settings
 {
-	// ZLS will run format on save
-	"zig.fmt.on_save": false,
-        // automatically hide the build/fmt output panel 
-	"zig.quiet": true,
+    // ZLS will run format on save
+    "zig.fmt.on_save": false,
+    // automatically hide the build/fmt output panel 
+    "zig.quiet": true,
 }
 ```
 
