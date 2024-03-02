@@ -9,6 +9,8 @@
 
 **NOTE**: The zls master is **only** compatible with the Zig master. Do not use it with tagged release of Zig and always update Zig and ZLS together.
 
+**LINUX**: Zls is not executable by default, but that is needed to be functional. Run `chmod +x zls` to make zls executable.
+
 |         | x86-64                                                                                                    | x86                                                                                                 | AArch64                                                                                             |
 | ------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | Linux   | [x86-64 Linux](https://zigtools-releases.nyc3.digitaloceanspaces.com/zls/master/x86_64-linux/zls)         | [x86 Linux](https://zigtools-releases.nyc3.digitaloceanspaces.com/zls/master/x86-linux/zls)         | [AArch64 Linux](https://zigtools-releases.nyc3.digitaloceanspaces.com/zls/master/aarch64-linux/zls) |
