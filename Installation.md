@@ -172,36 +172,84 @@ let g:ycm_language_server =
 
 ### nvim-lspconfig
 
-Requires Nvim 0.5 (HEAD)!
+The following two configs **only** contain the necessary ZLS specific configuration. Please refer to [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) on how to setup everything else like [keybindings](https://github.com/neovim/nvim-lspconfig?tab=readme-ov-file#suggested-configuration) or [autocompletion](https://github.com/neovim/nvim-lspconfig/wiki/Autocompletion).
 
-- Install nvim-lspconfig from [here](https://github.com/neovim/nvim-lspconfig).
-- Install zig.vim from [here](https://github.com/ziglang/zig.vim).
+Install vim-plug plugin manager from [here](https://github.com/junegunn/vim-plug).
 
-nvim-lspconfig already ships a configuration for zls. A simple `init.vim` might look like this:
-```vim
-call plug#begin('~/.config/nvim/plugged')
-Plug 'neovim/nvim-lspconfig'
-Plug 'nvim-lua/completion-nvim'
-Plug 'ziglang/zig.vim'
-call plug#end()
-:lua << EOF
-    local lspconfig = require('lspconfig')
-    local on_attach = function(_, bufnr)
-        vim.api.nvim_buf_set_option(bufnr, 'omnifunc', 'v:lua.vim.lsp.omnifunc')
-        require('completion').on_attach()
-    end
-    local servers = {'zls'}
-    for _, lsp in ipairs(servers) do
-        lspconfig[lsp].setup {
-            on_attach = on_attach,
-        }
-    end
-EOF
-" Set completeopt to have a better completion experience
-set completeopt=menuone,noinsert,noselect
-" Enable completions as you type
-let g:completion_enable_auto_popup = 1
+#### `init.lua` with [vim-plug](https://github.com/junegunn/vim-plug)
+
+<details>
+
+<summary>show config</summary>
+
+```lua
+local vim = vim
+local Plug = vim.fn['plug#']
+
+vim.call('plug#begin')
+Plug('neovim/nvim-lspconfig') -- https://github.com/neovim/nvim-lspconfig
+Plug('ziglang/zig.vim') -- https://github.com/ziglang/zig.vim
+vim.call('plug#end')
+
+local lspconfig = require('lspconfig')
+lspconfig.zls.setup {
+  -- Server-specific settings. See `:help lspconfig-setup`
+
+  -- the following line can be removed if ZLS is in your PATH
+  cmd = { '/path/to/zls_executable' },
+  -- There are two ways to set config options:
+  --   - edit your `zls.json` that applies to any editor that uses ZLS
+  --   - set in-editor config options with the `settings` field below.
+  --
+  -- Further information on ZLS config options:
+  -- https://github.com/zigtools/zls#configuration-options
+  settings = {
+    zls = {
+      -- the following line can be removed if Zig is in your PATH
+      zig_exe_path = '/path/to/zig_executable',
+    }
+  }
+}
 ```
+
+</details>
+
+#### `init.vim` with [vim-plug](https://github.com/junegunn/vim-plug)
+
+<details>
+
+<summary>show config</summary>
+
+```lua
+call plug#begin('~/.config/nvim/plugged')
+Plug 'neovim/nvim-lspconfig' " https://github.com/neovim/nvim-lspconfig
+Plug 'ziglang/zig.vim' " https://github.com/ziglang/zig.vim
+call plug#end()
+
+:lua << EOF
+  local lspconfig = require('lspconfig')
+  lspconfig.zls.setup {
+    -- Server-specific settings. See `:help lspconfig-setup`
+
+    -- the following line can be removed if ZLS is in your PATH
+    cmd = { '/path/to/zls_executable' },
+    -- There are two ways to set config options:
+    --   - edit your `zls.json` that applies to any editor that uses ZLS
+    --   - set in-editor config options with the `settings` field below.
+    --
+    -- Further information on ZLS config options:
+    -- https://github.com/zigtools/zls#configuration-options
+    settings = {
+      zls = {
+        -- the following line can be removed if Zig is in your PATH
+        zig_exe_path = '/path/to/zig_executable',
+      }
+    }
+  }
+EOF
+```
+
+</details>
 
 ### LanguageClient-neovim
 
