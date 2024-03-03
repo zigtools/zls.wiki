@@ -56,6 +56,9 @@ Using ZLS in Visual Studio Code is as simple as installing the [official Zig Lan
 2. place the following snippet in the `LSP.sublime-settings` (Preferences -> Package Settings -> LSP -> Settings)
 3. place the following snippet in the `Zig.sublime-settings` (Preferences -> Package Settings -> Zig -> Settings)
 
+<details>
+<summary>show <b>Zig.sublime-settings</b></summary>
+
 ```json5
 // Zig.sublime-settings
 {
@@ -66,7 +69,12 @@ Using ZLS in Visual Studio Code is as simple as installing the [official Zig Lan
 }
 ```
 
+</details>
+
 ### Sublime Text 4
+
+<details>
+<summary>show <b>LSP.sublime-settings</b></summary>
 
 ```json5
 // LSP.sublime-settings
@@ -114,7 +122,12 @@ Using ZLS in Visual Studio Code is as simple as installing the [official Zig Lan
 }
 ```
 
+</details>
+
 ### Sublime Text 3
+
+<details>
+<summary>show <b>LSP.sublime-settings</b></summary>
 
 ```json5
 // LSP.sublime-settings
@@ -130,6 +143,8 @@ Using ZLS in Visual Studio Code is as simple as installing the [official Zig Lan
     }
 }
 ```
+
+</details>
 
 ## Neovim / Vim8
 
