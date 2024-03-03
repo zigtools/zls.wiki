@@ -336,3 +336,14 @@ command = "/path/to/zls_executable"
 Further information on [languages.toml files](https://docs.helix-editor.com/languages.html#languagestoml-files)
 
 Then run `hx --health` to check if helix found `zls`.
+
+## CLion / other JetBrains IDEs
+
+- Install the [ZigBrains](https://plugins.jetbrains.com/plugin/22456-zigbrains) plugin from the marketplace
+- Restart the IDE (necessary for the plugin to integrate itself correctly)
+
+If you have both `zig` and `zls` on $PATH, then the plugin will automatically detect both.
+
+If not, go to `Settings | Languages & Frameworks`, and you can manually select the directory where the `zig` binary is under the `Zig` category, and the binary for `zls` under the `ZLS` category.
+
+If everything is set up correctly, the status indicator in the bottom right corner should turn to green when you open a .zig file in the editor.
