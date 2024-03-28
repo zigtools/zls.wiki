@@ -1,15 +1,22 @@
 # Install ZLS
 
-> **Note**
-> If you only intend to use Visual Studio Code, you don't need to install ZLS or Zig manually
+> [!TIP]
+> It is recommended to add Zig to your `PATH`.
+
+> [!NOTE]
+> Visual Studio Code users do not need to install ZLS manually and can continue [here](#visual-studio-code).
+
+> [!WARNING]
+> A tagged release of ZLS is **only** compatible with the same tagged release of Zig.
+> 
+> The ZLS master is **only** compatible with the Zig master. Do **not** use it with a tagged release of Zig and always update Zig and ZLS together.
 
 ## Prebuilt Binaries
 
 ### Latest nightly
 
-**NOTE**: The ZLS master is **only** compatible with the Zig master. Do not use it with tagged release of Zig and always update Zig and ZLS together.
-
-**LINUX**: The `zls` file is not executable by default, but that is needed to be functional. Run `chmod +x zls` to make `zls` executable.
+> [!NOTE]
+> **LINUX**: The `zls` file is not executable by default, but that is needed to be functional. Run `chmod +x zls` to make `zls` executable.
 
 |         | x86-64                                                                                                    | x86                                                                                                 | AArch64                                                                                             |
 | ------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
@@ -21,17 +28,20 @@ A [JSON Index](https://zigtools-releases.nyc3.digitaloceanspaces.com/zls/index.j
 
 ### Release
 
-**NOTE**: A tagged release of ZLS is **only** compatible with the same release of Zig.
-
 Head to the [`Releases`](https://github.com/zigtools/zls/releases) tab and select the right executable in the `Assets` section at the bottom of the latest release.
 
 ```bash
-tar  -x --strip-components=1 -f [archive] [output_path]
+tar -x --strip-components=1 -f [archive] [output_path]
 ```
 
 ## From Source
 
-Building ZLS requires [a build of Zig master](https://ziglang.org/download/). The master branch **cannot** be build with a tagged release of Zig.
+> [!IMPORTANT]
+> The master branch **cannot** be build with a tagged release of Zig. 
+>
+> Use `git checkout $TAGGED_VERSION` (example: `git checkout 0.11.0`) to checkout a tagged release of ZLS.
+
+Building ZLS requires [a build of Zig master](https://ziglang.org/download/). 
 
 ```bash
 git clone https://github.com/zigtools/zls
@@ -41,12 +51,10 @@ zig build -Doptimize=ReleaseSafe
 
 # Install Editor Extension
 
-Most extensions expect you to either manually specify the path to ZLS or add ZLS to your `PATH`
+> [!TIP]
+> Many editor extensions can find ZLS automatically by adding ZLS to your `PATH`.
 
 ## Visual Studio Code
-
-> **Note**
-> You don't need to install ZLS or Zig manually
 
 Using ZLS in Visual Studio Code is as simple as installing the [official Zig Language extension](https://marketplace.visualstudio.com/items?itemName=ziglang.vscode-zig) ([open in VSCode](vscode:extension/ziglang.vscode-zig)).
 
@@ -147,6 +155,10 @@ Using ZLS in Visual Studio Code is as simple as installing the [official Zig Lan
 </details>
 
 ## Neovim / Vim8
+
+> [!WARNING]
+> The [mason](https://github.com/williamboman/mason.nvim) package manager can only install the latest tagged release of ZLS which should **not** be used with Zig master.
+> Do **not** use ZLS from mason with Zig master. 
 
 ### CoC
 
