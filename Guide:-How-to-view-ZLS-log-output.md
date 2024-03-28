@@ -1,6 +1,6 @@
-**Note**
-It is recommended to use a debug build of ZLS which will include more verbose log messages.
-This can be achieved by [building from source](https://github.com/zigtools/zls#from-source) without `-Doptimize`.
+> [!TIP]
+> It is recommended to use a debug build of ZLS which will include more verbose log messages.
+> This can be achieved by [building from source](https://github.com/zigtools/zls#from-source) without `-Doptimize`.
 
 | Code Editor         | Instructions                                  | Notes                                                                                                             |
 | ------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
