@@ -7,9 +7,9 @@
 
 ### Latest nightly
 
-**NOTE**: The zls master is **only** compatible with the Zig master. Do not use it with tagged release of Zig and always update Zig and ZLS together.
+**NOTE**: The ZLS master is **only** compatible with the Zig master. Do not use it with tagged release of Zig and always update Zig and ZLS together.
 
-**LINUX**: Zls is not executable by default, but that is needed to be functional. Run `chmod +x zls` to make zls executable.
+**LINUX**: The `zls` file is not executable by default, but that is needed to be functional. Run `chmod +x zls` to make `zls` executable.
 
 |         | x86-64                                                                                                    | x86                                                                                                 | AArch64                                                                                             |
 | ------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
@@ -21,7 +21,7 @@ A [JSON Index](https://zigtools-releases.nyc3.digitaloceanspaces.com/zls/index.j
 
 ### Release
 
-**NOTE**: A tagged release of zls is **only** compatible with the same release of Zig.
+**NOTE**: A tagged release of ZLS is **only** compatible with the same release of Zig.
 
 Head to the [`Releases`](https://github.com/zigtools/zls/releases) tab and select the right executable in the `Assets` section at the bottom of the latest release.
 
@@ -31,7 +31,7 @@ tar  -x --strip-components=1 -f [archive] [output_path]
 
 ## From Source
 
-Building zls requires [a build of Zig master](https://ziglang.org/download/). The master branch **cannot** be build with a tagged release of Zig.
+Building ZLS requires [a build of Zig master](https://ziglang.org/download/). The master branch **cannot** be build with a tagged release of Zig.
 
 ```bash
 git clone https://github.com/zigtools/zls
