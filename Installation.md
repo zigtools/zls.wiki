@@ -354,8 +354,8 @@ Then run `hx --health` to check if helix found `zls`.
 - Install the [ZigBrains](https://plugins.jetbrains.com/plugin/22456-zigbrains) plugin from the marketplace
 - Restart the IDE (necessary for the plugin to integrate itself correctly)
 
-If you have both `zig` and `zls` on $PATH, then the plugin will automatically detect both.
+If you have both `zig` and `zls` on $PATH, then the plugin should automatically detect both.
 
-If not, go to `Settings | Languages & Frameworks`, and you can manually select the directory where the `zig` binary is under the `Zig` category, and the binary for `zls` under the `ZLS` category.
+If not, Go to `Settings` -> `Languages & Frameworks` -> `Zig`, and point the `Toolchain Location` and `ZLS path` to the zig compiler's directory and the ZLS executable, respectively.
 
-If everything is set up correctly, the status indicator in the bottom right corner should turn to green when you open a .zig file in the editor.
+If everything is set up correctly, an LSP status indicator should appear in the bottom right corner and turn to green when you open a .zig file in the editor.
