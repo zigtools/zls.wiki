@@ -1,10 +1,10 @@
 # Install ZLS
 
+> [!NOTE]
+> Visual Studio Code users do not need to install Zig or ZLS manually and can continue [here](#visual-studio-code).
+
 > [!TIP]
 > It is recommended to add Zig to your `PATH`.
-
-> [!NOTE]
-> Visual Studio Code users do not need to install ZLS manually and can continue [here](#visual-studio-code).
 
 > [!WARNING]
 > A tagged release of ZLS is **only** compatible with the same tagged release of Zig.
