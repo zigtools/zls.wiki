@@ -333,11 +333,32 @@ Use `M-x eglot` in a zig-mode buffer to start the server.
 
 ## Helix
 
-Add `zls` to your `PATH` or manually specify the path in `<config_dir>/helix/languages.toml` with the following:
+If `zls` and `zig` are in your `PATH`, everything should work out of the box.
+
+To apply in-editor configuration or manually specify paths to `zls` or `zig`, open `<config_dir>/helix/languages.toml` and add the following:
+
+<details>
+
+<summary>show <b>languages.toml</b></summary>
+
 ```toml
 [language-server.zls]
+# omit the following line if `zls` is in your PATH
 command = "/path/to/zls_executable"
+# There are two ways to set config options:
+#   - edit your `zls.json` that applies to any editor that uses ZLS
+#   - set in-editor config options with the `config.<name>` fields below.
+#
+# Further information on ZLS config options:
+# https://github.com/zigtools/zls#configuration-options
+
+# Whether to enable build-on-save diagnostics
+# config.enable_build_on_save = true
+# omit the following line if `zig` is in your PATH
+config.zig_exe_path = "/path/to/zig_executable"
 ```
+
+</details>
 
 Further information on [languages.toml files](https://docs.helix-editor.com/languages.html#languagestoml-files)
 
