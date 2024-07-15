@@ -311,16 +311,10 @@ If you wish to manually specify the path to the ZLS executable, open `Settings -
 
 ## Emacs
 
-- Install [lsp-mode](https://github.com/emacs-lsp/lsp-mode) from melpa.
+- Use the inbuilt eglot mode. Make sure Zls is in your path.
 - [zig mode](https://github.com/ziglang/zig-mode) is also useful.
 
-```elisp
-;; Setup lsp-mode as desired.
-;; See https://emacs-lsp.github.io/lsp-mode/page/installation/ for more information.
-(require 'lsp-mode)
-;; Either place zls in your PATH or add the following:
-(setq lsp-zig-zls-executable "/path/to/zls_executable")
-```
+Use `M-x eglot` in a zig-mode buffer to start the server.
 
 ## Doom Emacs
 
