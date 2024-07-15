@@ -154,48 +154,55 @@ Using ZLS in Visual Studio Code is as simple as installing the [official Zig Lan
 
 </details>
 
+## CLion / other JetBrains IDEs
+
+- Install the [ZigBrains](https://plugins.jetbrains.com/plugin/22456-zigbrains) plugin from the marketplace
+- Restart the IDE (necessary for the plugin to integrate itself correctly)
+
+If you have both `zig` and `zls` on $PATH, then the plugin should automatically detect both.
+
+If not, Go to `Settings` -> `Languages & Frameworks` -> `Zig`, and point the `Toolchain Location` and `ZLS path` to the zig compiler's directory and the ZLS executable, respectively.
+
+If everything is set up correctly, an LSP status indicator should appear in the bottom right corner and turn to green when you open a .zig file in the editor.
+
+## Helix
+
+If `zls` and `zig` are in your `PATH`, everything should work out of the box.
+
+To apply in-editor configuration or manually specify paths to `zls` or `zig`, open `<config_dir>/helix/languages.toml` and add the following:
+
+<details>
+
+<summary>show <b>languages.toml</b></summary>
+
+```toml
+[language-server.zls]
+# omit the following line if `zls` is in your PATH
+command = "/path/to/zls_executable"
+# There are two ways to set config options:
+#   - edit your `zls.json` that applies to any editor that uses ZLS
+#   - set in-editor config options with the `config.<name>` fields below.
+#
+# Further information on ZLS config options:
+# https://github.com/zigtools/zls#configuration-options
+
+# Whether to enable build-on-save diagnostics
+# config.enable_build_on_save = true
+# omit the following line if `zig` is in your PATH
+config.zig_exe_path = "/path/to/zig_executable"
+```
+
+</details>
+
+Further information on [languages.toml files](https://docs.helix-editor.com/languages.html#languagestoml-files)
+
+Then run `hx --health` to check if helix found `zls`.
+
 ## Neovim / Vim8
 
 > [!WARNING]
 > The [mason](https://github.com/williamboman/mason.nvim) package manager can only install the latest tagged release of ZLS which should **not** be used with Zig master.
 > Do **not** use ZLS from mason with Zig master. 
-
-### CoC
-
-#### With Extension
-
-Run `:CocInstall coc-zls` to install [coc-zls](https://github.com/xiyaowong/coc-zls). This extension supports the same functionality as the VS Code extension.
-
-#### Manually
-
-```json
-{
-    "languageserver": {
-        "zls" : {
-            "command": "/path/to/zls_executable",
-            "filetypes": ["zig"]
-        }
-    }
-}
-```
-
-### YouCompleteMe
-
-- Install YouCompleteMe from [here](https://github.com/ycm-core/YouCompleteMe.git).
-- Add these lines to your vimrc:
-
-```vim
-"ensure zig is a recognized filetype
-autocmd BufNewFile,BufRead *.zig set filetype=zig
-let g:ycm_language_server =
-    \\ [
-    \\{
-    \\     'name': 'zls',
-    \\     'filetypes': [ 'zig' ],
-    \\     'cmdline': [ '/path/to/zls_executable' ]
-    \\    }
-    \\ ]
-```
 
 ### nvim-lspconfig
 
@@ -278,6 +285,43 @@ EOF
 
 </details>
 
+### CoC
+
+#### With Extension
+
+Run `:CocInstall coc-zls` to install [coc-zls](https://github.com/xiyaowong/coc-zls). This extension supports the same functionality as the VS Code extension.
+
+#### Manually
+
+```json
+{
+    "languageserver": {
+        "zls" : {
+            "command": "/path/to/zls_executable",
+            "filetypes": ["zig"]
+        }
+    }
+}
+```
+
+### YouCompleteMe
+
+- Install YouCompleteMe from [here](https://github.com/ycm-core/YouCompleteMe.git).
+- Add these lines to your vimrc:
+
+```vim
+"ensure zig is a recognized filetype
+autocmd BufNewFile,BufRead *.zig set filetype=zig
+let g:ycm_language_server =
+    \\ [
+    \\{
+    \\     'name': 'zls',
+    \\     'filetypes': [ 'zig' ],
+    \\     'cmdline': [ '/path/to/zls_executable' ]
+    \\    }
+    \\ ]
+```
+
 ### LanguageClient-neovim
 
 - Install the LanguageClient-neovim from [here](https://github.com/autozimu/LanguageClient-neovim).
@@ -287,26 +331,6 @@ EOF
 let g:LanguageClient_serverCommands = {
         \\ 'zig': ['/path/to/zls_executable'],
         \\ }
-```
-
-## Kate
-
-Kate has builtin support for Zig and automatically asks you to enable ZLS if if is found in your `$PATH`.
-
-You can enable some LSP related settings like "Inlay Hints" or "Format on Save" under `Settings -> LSP Client -> Client Settings`
-
-If you wish to manually specify the path to the ZLS executable, open `Settings -> LSP Client -> User Server Settings` and add the following snippet:
-
-```json
-{
-    "servers": {
-        "zig": {
-            "command": ["/path/to/zls_executable"],
-            "url": "https://github.com/zigtools/zls",
-            "highlightingModeRegex": "^Zig$"
-        }
-    }
-}
 ```
 
 ## Emacs
@@ -331,46 +355,22 @@ Use `M-x eglot` in a zig-mode buffer to start the server.
 (setq lsp-zig-zls-executable "/path/to/zls_executable")
 ```
 
-## Helix
+## Kate
 
-If `zls` and `zig` are in your `PATH`, everything should work out of the box.
+Kate has builtin support for Zig and automatically asks you to enable ZLS if if is found in your `$PATH`.
 
-To apply in-editor configuration or manually specify paths to `zls` or `zig`, open `<config_dir>/helix/languages.toml` and add the following:
+You can enable some LSP related settings like "Inlay Hints" or "Format on Save" under `Settings -> LSP Client -> Client Settings`
 
-<details>
+If you wish to manually specify the path to the ZLS executable, open `Settings -> LSP Client -> User Server Settings` and add the following snippet:
 
-<summary>show <b>languages.toml</b></summary>
-
-```toml
-[language-server.zls]
-# omit the following line if `zls` is in your PATH
-command = "/path/to/zls_executable"
-# There are two ways to set config options:
-#   - edit your `zls.json` that applies to any editor that uses ZLS
-#   - set in-editor config options with the `config.<name>` fields below.
-#
-# Further information on ZLS config options:
-# https://github.com/zigtools/zls#configuration-options
-
-# Whether to enable build-on-save diagnostics
-# config.enable_build_on_save = true
-# omit the following line if `zig` is in your PATH
-config.zig_exe_path = "/path/to/zig_executable"
+```json
+{
+    "servers": {
+        "zig": {
+            "command": ["/path/to/zls_executable"],
+            "url": "https://github.com/zigtools/zls",
+            "highlightingModeRegex": "^Zig$"
+        }
+    }
+}
 ```
-
-</details>
-
-Further information on [languages.toml files](https://docs.helix-editor.com/languages.html#languagestoml-files)
-
-Then run `hx --health` to check if helix found `zls`.
-
-## CLion / other JetBrains IDEs
-
-- Install the [ZigBrains](https://plugins.jetbrains.com/plugin/22456-zigbrains) plugin from the marketplace
-- Restart the IDE (necessary for the plugin to integrate itself correctly)
-
-If you have both `zig` and `zls` on $PATH, then the plugin should automatically detect both.
-
-If not, Go to `Settings` -> `Languages & Frameworks` -> `Zig`, and point the `Toolchain Location` and `ZLS path` to the zig compiler's directory and the ZLS executable, respectively.
-
-If everything is set up correctly, an LSP status indicator should appear in the bottom right corner and turn to green when you open a .zig file in the editor.
