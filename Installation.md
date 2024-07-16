@@ -3,15 +3,15 @@
 > [!NOTE]
 > Visual Studio Code users do not need to install Zig or ZLS manually and can continue [here](#visual-studio-code).
 
-> [!TIP]
-> It is recommended to add Zig to your `PATH`.
-
 > [!WARNING]
 > A tagged release of ZLS is **only** compatible with the same tagged release of Zig.
 > 
-> The ZLS master is **only** compatible with the Zig master. Do **not** use it with a tagged release of Zig and always update Zig and ZLS together.
+> A nightly/master build of ZLS is **only** compatible with nightly/master Zig. Do **not** use it with a tagged release of Zig and always update Zig and ZLS together.
 
 ## Prebuilt Binaries
+
+> [!TIP]
+> It is recommended to add Zig to your `PATH` before installing ZLS.
 
 ### Latest nightly
 
@@ -52,7 +52,7 @@ zig build -Doptimize=ReleaseSafe
 # Install Editor Extension
 
 > [!TIP]
-> Many editor extensions can find ZLS automatically by adding ZLS to your `PATH`.
+> Many editor extensions can find Zig and ZLS automatically by adding them to your `PATH`.
 
 ## Visual Studio Code
 
@@ -120,10 +120,11 @@ Using ZLS in Visual Studio Code is as simple as installing the [official Zig Lan
             // Further information on ZLS config options:
             // https://github.com/zigtools/zls#configuration-options
             "settings": {
-                // // Whether to enable build-on-save diagnostics
+                // Whether to enable build-on-save diagnostics
                 // "enable_build_on_save": true,
-                // // Manually specify the Zig executable path if it isn't already in your `PATH`
-                // "zig_exe_path": "/path/to/zig_executable"
+
+                // omit the following line if `zig` is in your PATH
+                "zig_exe_path": "/path/to/zig_executable"
             }
         }
     }
@@ -229,7 +230,7 @@ local lspconfig = require('lspconfig')
 lspconfig.zls.setup {
   -- Server-specific settings. See `:help lspconfig-setup`
 
-  -- the following line can be removed if ZLS is in your PATH
+  -- omit the following line if `zls` is in your PATH
   cmd = { '/path/to/zls_executable' },
   -- There are two ways to set config options:
   --   - edit your `zls.json` that applies to any editor that uses ZLS
@@ -239,7 +240,7 @@ lspconfig.zls.setup {
   -- https://github.com/zigtools/zls#configuration-options
   settings = {
     zls = {
-      -- the following line can be removed if Zig is in your PATH
+      -- omit the following line if `zig` is in your PATH
       zig_exe_path = '/path/to/zig_executable',
     }
   }
@@ -265,7 +266,7 @@ call plug#end()
   lspconfig.zls.setup {
     -- Server-specific settings. See `:help lspconfig-setup`
 
-    -- the following line can be removed if ZLS is in your PATH
+    -- omit the following line if `zls` is in your PATH
     cmd = { '/path/to/zls_executable' },
     -- There are two ways to set config options:
     --   - edit your `zls.json` that applies to any editor that uses ZLS
@@ -275,7 +276,7 @@ call plug#end()
     -- https://github.com/zigtools/zls#configuration-options
     settings = {
       zls = {
-        -- the following line can be removed if Zig is in your PATH
+        -- omit the following line if `zig` is in your PATH
         zig_exe_path = '/path/to/zig_executable',
       }
     }
