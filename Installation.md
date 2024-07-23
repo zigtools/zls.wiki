@@ -100,9 +100,6 @@ Using ZLS in Visual Studio Code is as simple as installing the [official Zig Lan
     },
     // Show inlay hints in the editor. Inlay hints are short annotations within the code,
     // which show variable types or parameter names.
-    //
-    // ZLS provides settings to customize inlay hints:
-    // https://github.com/zigtools/zls#configuration-options
     "show_inlay_hints": true,
     "semantic_highlighting": true,
 
@@ -117,8 +114,8 @@ Using ZLS in Visual Studio Code is as simple as installing the [official Zig Lan
             //   - edit your `zls.json` that applies to any editor that uses ZLS
             //   - set in-editor config options with the `settings` field below.
             //
-            // Further information on ZLS config options:
-            // https://github.com/zigtools/zls#configuration-options
+            // Further information on how to configure ZLS:
+            // https://github.com/zigtools/zls/wiki/Configuration
             "settings": {
                 // Whether to enable build-on-save diagnostics
                 // "enable_build_on_save": true,
@@ -184,8 +181,8 @@ command = "/path/to/zls_executable"
 #   - edit your `zls.json` that applies to any editor that uses ZLS
 #   - set in-editor config options with the `config.<name>` fields below.
 #
-# Further information on ZLS config options:
-# https://github.com/zigtools/zls#configuration-options
+# Further information on how to configure ZLS:
+# https://github.com/zigtools/zls/wiki/Configuration
 
 # Whether to enable build-on-save diagnostics
 # config.enable_build_on_save = true
@@ -236,8 +233,8 @@ lspconfig.zls.setup {
   --   - edit your `zls.json` that applies to any editor that uses ZLS
   --   - set in-editor config options with the `settings` field below.
   --
-  -- Further information on ZLS config options:
-  -- https://github.com/zigtools/zls#configuration-options
+  -- Further information on how to configure ZLS:
+  -- https://github.com/zigtools/zls/wiki/Configuration
   settings = {
     zls = {
       -- omit the following line if `zig` is in your PATH
@@ -272,8 +269,8 @@ call plug#end()
     --   - edit your `zls.json` that applies to any editor that uses ZLS
     --   - set in-editor config options with the `settings` field below.
     --
-    -- Further information on ZLS config options:
-    -- https://github.com/zigtools/zls#configuration-options
+    -- Further information on how to configure ZLS:
+    -- https://github.com/zigtools/zls/wiki/Configuration
     settings = {
       zls = {
         -- omit the following line if `zig` is in your PATH
