@@ -3,6 +3,25 @@
 >
 > It is recommended to [building from source](https://github.com/zigtools/zls#from-source) without `-Doptimize` to include more verbose log messages.
 
+## zls.log (since ZLS 0.14.0-dev.50+3354fdcb)
+
+Run `zls env` and then look for the `log_file` property:
+
+```json
+{
+ "version": "0.14.0-dev.50+3354fdcb",
+ "global_cache_dir": "/home/anon/.cache/zls",
+ "global_config_dir": "/etc/xdg",
+ "local_config_dir": "/home/anon/.config",
+ "config_file": null,
+ "log_file": "/home/anon/.cache/zls/zls.log"
+}
+```
+
+The logs can then be found in `/home/anon/.cache/zls/zls.log`. Please note that ZLS will not empty the file when restarting but always append logs instead.
+
+## Use Editor logs
+
 | Code Editor         | Instructions                                  | Notes                                                                                                             |
 | ------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | Visual Studio Code  | Bottom Panel -> Output -> Zig Language Server | requires the `ziglang.vscode-zig` extension                                                                       |
