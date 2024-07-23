@@ -37,7 +37,7 @@ You can find all available config options by looking at [src/Config.zig](https:/
 
 ## Where should the zls.json be created?
 
-### ZLS since #1957 <INSERT VERSION AFTER MERGE>
+### ZLS since 0.14.0-dev.50+3354fdcb
 
 Running `zls env` will show you where ZLS will look for the zls.json file:
  
@@ -66,7 +66,7 @@ After creating the configuration file at `$local_config_dir/zls.json`, `zls env`
 }
 ```
 
-### ZLS before #1957 <INSERT VERSION AFTER MERGE>
+### ZLS before 0.14.0-dev.50+3354fdcb
 
 Running `zls --show-config-path` will show a path to an already existing zls.json or a path to the local configuration folder instead.
 
