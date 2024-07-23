@@ -43,7 +43,7 @@ Running `zls env` will show you where ZLS will look for the zls.json file:
  
 ```json
 {
- "version": "0.14.0-dev.46+efed0c93",
+ "version": "0.14.0-dev.50+3354fdcb",
  "global_cache_dir": "/home/anon/.cache/zls",
  "global_config_dir": "/etc/xdg",
  "local_config_dir": "/home/anon/.config",
@@ -57,7 +57,7 @@ ZLS will look for a `zls.json` in the `local_config_dir` directory and then fall
 After creating the configuration file at `$local_config_dir/zls.json`, `zls env` should output the following:
 ```json
 {
- "version": "0.14.0-dev.46+efed0c93",
+ "version": "0.14.0-dev.50+3354fdcb",
  "global_cache_dir": "/home/anon/.cache/zls",
  "global_config_dir": "/etc/xdg",
  "local_config_dir": "/home/anon/.config",
