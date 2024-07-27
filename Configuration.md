@@ -1,5 +1,5 @@
 > [!IMPORTANT]
-> ZLS works perfectly without any configuration since all options have reasonable defaults. Feel free to read through the available config options but unless there is something you want to change, there is no need to configure ZLS.
+> ZLS works well without any configuration, all config options have reasonable defaults. Feel free to read through the available config options but unless there is something you want to change, there is no need to configure ZLS.
 >
 > Please go through the [Installation Guide](https://github.com/zigtools/zls/wiki/Installation) first before configuring ZLS.
 
@@ -13,14 +13,14 @@ This feature is available for the following editors:
 - [Helix](https://github.com/zigtools/zls/wiki/Installation#helix)
 - [Neovim with nvim-lspconfig](https://github.com/zigtools/zls/wiki/Installation#nvim-lspconfig)
 
-This is allows you to configure ZLS on a per-editor basis. Some editors (like VS Code) also allow workspace-specific configuration.
+This allows you to configure ZLS on a per-editor basis. Some editors (like VS Code) also allow workspace-specific configuration.
 If you want to share the same configuration across multiple editors, please refer to the [zls.json](#zlsjson) alternative.
 
 # zls.json
 
 You can configure ZLS by creating a zls.json configuration file. This config will apply to **all** editors that use ZLS.
 
-Here is an example:
+Here is an example of how a zls.json *could* look like:
 ```json
 {
   "zig_exe_path": "/path/to/zig_executable",
