@@ -194,7 +194,12 @@ config.zig_exe_path = "/path/to/zig_executable"
 
 Further information on [languages.toml files](https://docs.helix-editor.com/languages.html#languagestoml-files)
 
-Then run `hx --health` to check if helix found `zls`.
+To make sure that Zig and ZLS are set up as expected you should run the Helix [health check](https://github.com/helix-editor/helix/wiki/Healthcheck):
+```
+hx --health zig
+```
+
+For more information on the health check results refer to [Health check](https://github.com/helix-editor/helix/wiki/Healthcheck).
 
 ## Neovim / Vim8
 
