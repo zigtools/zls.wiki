@@ -290,11 +290,7 @@ EOF
 
 ### CoC
 
-#### With Extension
-
-Run `:CocInstall coc-zls` to install [coc-zls](https://github.com/xiyaowong/coc-zls). This extension supports the same functionality as the VS Code extension.
-
-#### Manually
+Add ZLS in your `coc-settings.json` (open it using `:CocConfig`) like this:
 
 ```json
 {
