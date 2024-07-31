@@ -292,12 +292,17 @@ EOF
 
 Add ZLS in your `coc-settings.json` (open it using `:CocConfig`) like this:
 
-```json
+```json5
 {
+    // Show inlay hints in the editor. Inlay hints are short annotations within the code,
+    // which show variable types or parameter names.
+    "inlayHint.enable": true,
+    "semanticTokens.enable": true,
+
     "languageserver": {
         "zls" : {
-            "command": "/path/to/zls_executable",
-            "filetypes": ["zig"]
+            "command": "zls",
+            "filetypes": [ "zig", "zon" ]
         }
     }
 }
