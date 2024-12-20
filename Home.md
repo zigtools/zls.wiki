@@ -1,1 +1,1 @@
-Welcome to the Zig Language Server wiki!
+Please visit https://zigtools.org/zls/ for documentation about ZLS.
